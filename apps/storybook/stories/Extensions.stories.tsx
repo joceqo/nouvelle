@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import {
   EditorRoot,
@@ -17,7 +18,6 @@ import {
   Color,
   type JSONContent,
 } from "novel";
-import { useState } from "react";
 import { common, createLowlight } from "lowlight";
 
 const lowlight = createLowlight(common);
@@ -222,7 +222,7 @@ export const Lists: Story = {
   ),
 };
 
-export const TaskList: Story = {
+export const Tasks: Story = {
   name: "Task List",
   render: () => (
     <EditorWrapper

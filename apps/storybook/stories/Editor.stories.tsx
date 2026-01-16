@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import {
   EditorRoot,
@@ -6,9 +7,17 @@ import {
   EditorCommandList,
   EditorCommandItem,
   EditorCommandEmpty,
+  StarterKit,
+  Placeholder,
   type JSONContent,
 } from "novel";
-import { useState } from "react";
+
+const defaultExtensions = [
+  StarterKit,
+  Placeholder.configure({
+    placeholder: "Type '/' for commands...",
+  }),
+];
 
 const defaultContent: JSONContent = {
   type: "doc",
@@ -49,6 +58,7 @@ const BasicEditor = () => {
     <div className="relative min-h-[500px] w-full max-w-screen-lg border rounded-lg bg-background">
       <EditorRoot>
         <EditorContent
+          extensions={defaultExtensions}
           initialContent={content}
           onUpdate={({ editor }) => {
             setContent(editor.getJSON());
@@ -85,6 +95,7 @@ export const Empty: Story = {
       <div className="relative min-h-[500px] w-full max-w-screen-lg border rounded-lg bg-background">
         <EditorRoot>
           <EditorContent
+            extensions={defaultExtensions}
             initialContent={content}
             onUpdate={({ editor }) => {
               setContent(editor.getJSON());
@@ -113,6 +124,7 @@ export const WithSlashCommand: Story = {
       <div className="relative min-h-[500px] w-full max-w-screen-lg border rounded-lg bg-background">
         <EditorRoot>
           <EditorContent
+            extensions={defaultExtensions}
             initialContent={content}
             onUpdate={({ editor }) => {
               setContent(editor.getJSON());

@@ -4,10 +4,13 @@ import { Command } from "cmdk";
 import { queryAtom, rangeAtom } from "../utils/atoms";
 import { novelStore } from "../utils/store";
 import type tunnel from "tunnel-rat";
-import type { ComponentPropsWithoutRef, FC } from "react";
+import type { ComponentPropsWithoutRef, FC, Context } from "react";
 import type { Range } from "@tiptap/core";
 
-export const EditorCommandTunnelContext = createContext({} as ReturnType<typeof tunnel>);
+type TunnelInstance = ReturnType<typeof tunnel>;
+
+// Explicit context type prevents non-portable inference in DTS build
+export const EditorCommandTunnelContext: Context<TunnelInstance> = createContext({} as TunnelInstance);
 
 interface EditorCommandOutProps {
   readonly query: string;
@@ -84,6 +87,7 @@ export const EditorCommand = forwardRef<HTMLDivElement, ComponentPropsWithoutRef
     );
   },
 );
-export const EditorCommandList = Command.List;
+// Explicit annotation avoids non-portable inferred type in DTS build
+export const EditorCommandList: typeof Command.List = Command.List;
 
 EditorCommand.displayName = "EditorCommand";

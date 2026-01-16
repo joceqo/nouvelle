@@ -34,6 +34,7 @@ export const EditorCommandItem = forwardRef<
 
 EditorCommandItem.displayName = "EditorCommandItem";
 
-export const EditorCommandEmpty = CommandEmpty;
+// Explicit annotation avoids non-portable inferred type in DTS build
+export const EditorCommandEmpty: typeof CommandEmpty = CommandEmpty;
 
 export default EditorCommandItem;

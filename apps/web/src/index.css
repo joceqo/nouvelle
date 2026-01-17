@@ -2,6 +2,9 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  --font-title: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-default: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
   --radius: 0.5rem;
 
   --color-border: hsl(var(--border));
@@ -137,6 +140,44 @@
   --novel-highlight-gray: #3a3a3a;
 }
 
+/* Override typography plugin prose colors for light mode */
+.prose {
+  --tw-prose-body: hsl(222.2 84% 4.9%);
+  --tw-prose-headings: hsl(222.2 84% 4.9%);
+  --tw-prose-links: hsl(222.2 84% 4.9%);
+  --tw-prose-bold: hsl(222.2 84% 4.9%);
+  --tw-prose-counters: hsl(215.4 16.3% 46.9%);
+  --tw-prose-bullets: hsl(215.4 16.3% 46.9%);
+  --tw-prose-hr: hsl(214.3 31.8% 91.4%);
+  --tw-prose-quotes: hsl(222.2 84% 4.9%);
+  --tw-prose-quote-borders: hsl(214.3 31.8% 91.4%);
+  --tw-prose-captions: hsl(215.4 16.3% 46.9%);
+  --tw-prose-code: hsl(222.2 84% 4.9%);
+  --tw-prose-pre-code: #fff;
+  --tw-prose-pre-bg: #1e1e1e;
+  --tw-prose-th-borders: hsl(214.3 31.8% 91.4%);
+  --tw-prose-td-borders: hsl(214.3 31.8% 91.4%);
+}
+
+/* Override typography plugin prose colors for dark mode */
+.dark .prose {
+  --tw-prose-body: hsl(210 40% 98%);
+  --tw-prose-headings: hsl(210 40% 98%);
+  --tw-prose-links: hsl(210 40% 98%);
+  --tw-prose-bold: hsl(210 40% 98%);
+  --tw-prose-counters: hsl(215 20.2% 65.1%);
+  --tw-prose-bullets: hsl(215 20.2% 65.1%);
+  --tw-prose-hr: hsl(217.2 32.6% 17.5%);
+  --tw-prose-quotes: hsl(210 40% 98%);
+  --tw-prose-quote-borders: hsl(217.2 32.6% 17.5%);
+  --tw-prose-captions: hsl(215 20.2% 65.1%);
+  --tw-prose-code: hsl(210 40% 98%);
+  --tw-prose-pre-code: #fff;
+  --tw-prose-pre-bg: #0d0d0d;
+  --tw-prose-th-borders: hsl(217.2 32.6% 17.5%);
+  --tw-prose-td-borders: hsl(217.2 32.6% 17.5%);
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -148,13 +189,17 @@
 
 /* Code block styles */
 .prose pre {
+  background-color: #1e1e1e;
+}
+
+.dark .prose pre {
   background-color: rgba(0, 0, 0, 0.5);
 }
 
 pre {
-  background: #0d0d0d;
+  background: var(--tw-prose-pre-bg, #0d0d0d);
   border-radius: 0.5rem;
-  color: #fff;
+  color: var(--tw-prose-pre-code, #fff);
   font-family: "JetBrainsMono", monospace;
   padding: 0.75rem 1rem;
 

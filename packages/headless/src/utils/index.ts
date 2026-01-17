@@ -1,5 +1,9 @@
-import { Fragment, type Node } from "@tiptap/pm/model";
+import type { MarkdownStorage } from "tiptap-markdown";
 import type { EditorInstance } from "../components";
+
+type EditorWithMarkdown = EditorInstance & {
+  storage: { markdown: MarkdownStorage };
+};
 
 export function isValidUrl(url: string) {
   try {
@@ -23,22 +27,14 @@ export function getUrlFromString(str: string) {
 
 // Get the text before a given position in markdown format
 export const getPrevText = (editor: EditorInstance, position: number) => {
-  const nodes: Node[] = [];
-  editor.state.doc.forEach((node, pos) => {
-    if (pos >= position) return false;
-    nodes.push(node);
-    return true;
-  });
-  const fragment = Fragment.fromArray(nodes);
-  const doc = editor.state.doc.copy(fragment);
-
-  return editor.storage.markdown.serializer.serialize(doc) as string;
+  const editorWithMd = editor as EditorWithMarkdown;
+  const markdown = editorWithMd.storage.markdown.getMarkdown();
+  const totalLength = editor.state.doc.content.size;
+  const ratio = position / totalLength;
+  return markdown.slice(0, Math.floor(markdown.length * ratio));
 };
 
 // Get all content from the editor in markdown format
 export const getAllContent = (editor: EditorInstance) => {
-  const fragment = editor.state.doc.content;
-  const doc = editor.state.doc.copy(fragment);
-
-  return editor.storage.markdown.serializer.serialize(doc) as string;
+  return (editor as EditorWithMarkdown).storage.markdown.getMarkdown();
 };

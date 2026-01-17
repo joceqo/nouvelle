@@ -1,8 +1,14 @@
 import { Button } from "@/components/tailwind/ui/button";
 import { cn } from "@/lib/utils";
 import { BoldIcon, CodeIcon, ItalicIcon, StrikethroughIcon, UnderlineIcon } from "lucide-react";
-import { EditorBubbleItem, useEditor } from "novel";
-import type { SelectorItem } from "./node-selector";
+import { EditorBubbleItem, useEditor, type EditorInstance } from "novel";
+
+type SelectorItem = {
+  name: string;
+  icon: React.ComponentType<{ className?: string }>;
+  command: (editor: EditorInstance) => void;
+  isActive: (editor: EditorInstance) => boolean;
+};
 
 export const TextButtons = () => {
   const { editor } = useEditor();

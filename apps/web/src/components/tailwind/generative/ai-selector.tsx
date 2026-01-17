@@ -4,8 +4,7 @@ import { Command, CommandInput } from "@/components/tailwind/ui/command";
 
 import { useCompletion } from "@ai-sdk/react";
 import { ArrowUp } from "lucide-react";
-import { useEditor } from "novel";
-import { addAIHighlight } from "novel";
+import { addAIHighlight, getAllContent, useEditor } from "novel";
 import { useState } from "react";
 import Markdown from "react-markdown";
 import { toast } from "sonner";
@@ -29,11 +28,8 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
   const { completion, complete, isLoading } = useCompletion({
     // id: "novel",
     api: "/api/generate",
-    onResponse: (response) => {
-      if (response.status === 429) {
-        toast.error("You have reached your request limit for the day.");
-        return;
-      }
+    onFinish: () => {
+      // Handle completion if needed
     },
     onError: (e) => {
       toast.error(e.message);
@@ -41,6 +37,8 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
   });
 
   const hasCompletion = completion.length > 0;
+
+  if (!editor) return null;
 
   return (
     <Command className="w-[350px]">
@@ -82,8 +80,7 @@ export function AISelector({ onOpenChange }: AISelectorProps) {
                     body: { option: "zap", command: inputValue },
                   }).then(() => setInputValue(""));
 
-                const slice = editor.state.selection.content();
-                const text = editor.storage.markdown.serializer.serialize(slice.content);
+                const text = getAllContent(editor);
 
                 complete(text, {
                   body: { option: "zap", command: inputValue },

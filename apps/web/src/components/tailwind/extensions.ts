@@ -13,9 +13,6 @@ import {
   TaskItem,
   TaskList,
   TextStyle,
-  TiptapImage,
-  TiptapLink,
-  TiptapUnderline,
   Twitter,
   UpdatedImage,
   UploadImagesPlugin,
@@ -29,15 +26,8 @@ import { common, createLowlight } from "lowlight";
 const aiHighlight = AIHighlight;
 //You can overwrite the placeholder with your own configuration
 const placeholder = Placeholder;
-const tiptapLink = TiptapLink.configure({
-  HTMLAttributes: {
-    class: cx(
-      "text-muted-foreground underline underline-offset-[3px] hover:text-primary transition-colors cursor-pointer",
-    ),
-  },
-});
 
-const tiptapImage = TiptapImage.extend({
+const updatedImage = UpdatedImage.extend({
   addProseMirrorPlugins() {
     return [
       UploadImagesPlugin({
@@ -47,12 +37,6 @@ const tiptapImage = TiptapImage.extend({
   },
 }).configure({
   allowBase64: true,
-  HTMLAttributes: {
-    class: cx("rounded-lg border border-muted"),
-  },
-});
-
-const updatedImage = UpdatedImage.configure({
   HTMLAttributes: {
     class: cx("rounded-lg border border-muted"),
   },
@@ -97,11 +81,8 @@ const starterKit = StarterKit.configure({
       class: cx("border-l-4 border-primary"),
     },
   },
-  codeBlock: {
-    HTMLAttributes: {
-      class: cx("rounded-md bg-muted text-muted-foreground border p-5 font-mono font-medium"),
-    },
-  },
+  // Disable extensions that are added separately with custom configs
+  codeBlock: false,
   code: {
     HTMLAttributes: {
       class: cx("rounded-md bg-muted  px-1.5 py-1 font-mono font-medium"),
@@ -161,8 +142,7 @@ const markdownExtension = MarkdownExtension.configure({
 export const defaultExtensions = [
   starterKit,
   placeholder,
-  tiptapLink,
-  tiptapImage,
+  // Note: tiptapLink and TiptapUnderline removed - tiptap-markdown provides them internally
   updatedImage,
   taskList,
   taskItem,
@@ -173,7 +153,6 @@ export const defaultExtensions = [
   twitter,
   mathematics,
   characterCount,
-  TiptapUnderline,
   markdownExtension,
   HighlightExtension,
   TextStyle,

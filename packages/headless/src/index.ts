@@ -12,6 +12,20 @@ export {
   useEditor,
   type EditorInstance,
   type JSONContent,
+  NodeHandle,
+  useNodeHandle,
+  DEFAULT_NODE_CONFIG,
+  createNodeConfig,
+  type NodeHandleProps,
+  type NodeHandleContextValue,
+  type NodeConfig,
+  type NodeTagName,
+  type NodeOffsetConfig,
+  AddButton,
+  DragButton,
+  type MenuItem,
+  type DragButtonProps,
+  type AddButtonProps,
 } from "./components";
 
 // Extensions

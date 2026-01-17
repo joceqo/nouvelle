@@ -14,6 +14,10 @@ import {
   handleCommandNavigation,
   handleImageDrop,
   handleImagePaste,
+  NodeHandle,
+  createNodeConfig,
+  AddButton,
+  DragButton,
 } from "novel";
 import { useEffect, useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
@@ -100,6 +104,11 @@ const TailwindAdvancedEditor = () => {
           }}
           slotAfter={<ImageResizer />}
         >
+          <NodeHandle nodeConfig={createNodeConfig({ ALL: { offsetX: -6, offsetY: 4 } })} className="flex items-center gap-0.5 opacity-50 hover:opacity-100 transition-opacity">
+            <AddButton className="p-1 rounded hover:bg-accent" />
+            <DragButton className="p-1 rounded hover:bg-accent cursor-grab" />
+          </NodeHandle>
+
           <EditorCommand className="z-50 h-auto max-h-[330px] overflow-y-auto rounded-md border border-muted bg-background px-1 py-2 shadow-md transition-all">
             <EditorCommandEmpty className="px-2 text-muted-foreground">No results</EditorCommandEmpty>
             <EditorCommandList>

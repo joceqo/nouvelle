@@ -14,6 +14,7 @@ import {
   TaskItem,
   TaskList,
   TextStyle,
+  TranscriptionCapture,
   Twitter,
   UpdatedImage,
   UploadImagesPlugin,
@@ -148,6 +149,10 @@ const multiFileEditor = MultiFileEditor.configure({
   showRunButton: true,
 });
 
+const transcriptionCapture = TranscriptionCapture.configure({
+  whisperModel: "small",
+});
+
 export const defaultExtensions = [
   starterKit,
   placeholder,
@@ -168,4 +173,5 @@ export const defaultExtensions = [
   Color,
   CustomKeymap,
   multiFileEditor,
+  transcriptionCapture,
 ];

@@ -38,3 +38,8 @@ export const getPrevText = (editor: EditorInstance, position: number) => {
 export const getAllContent = (editor: EditorInstance) => {
   return (editor as EditorWithMarkdown).storage.markdown.getMarkdown();
 };
+
+// Whisper transcription utilities
+export * from "./whisper-preload";
+export * from "./use-whisper-transcription";
+export * from "./media-capture";

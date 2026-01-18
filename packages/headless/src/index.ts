@@ -71,6 +71,11 @@ export {
   type EditorComponentProps,
   type MultiFileEditorOptions,
   type MultiFileEditorAttrs,
+  // Transcription capture
+  TranscriptionCapture,
+  voiceMemoSlashCommand,
+  type TranscriptionCaptureOptions,
+  type TranscriptionCaptureAttributes,
 } from "./extensions";
 
 // Plugins
@@ -89,6 +94,35 @@ export {
   getUrlFromString,
   getPrevText,
   getAllContent,
+  // Whisper transcription
+  preloadWhisperModel,
+  transcribeWithWorker,
+  preloadWhisperOnIdle,
+  isWhisperPreloaded,
+  subscribeToPreloadState,
+  getPreloadState,
+  terminateWhisperWorker,
+  type WhisperModel,
+  type PreloadState,
+  type TranscribeOptions,
+  type TranscribeSegment,
+  // Whisper React hook
+  useWhisperTranscription,
+  type TranscriptSegment,
+  type TranscriptionResult,
+  type UseWhisperTranscriptionOptions,
+  type UseWhisperTranscriptionReturn,
+  // Media capture
+  isMediaCaptureSupported,
+  captureScreen,
+  captureWebcam,
+  captureBeReal,
+  captureFromStream,
+  canvasToDataUrl,
+  dataUrlToBlob,
+  blobToDataUrl,
+  type CaptureOptions,
+  type CaptureResult,
 } from "./utils";
 
 // Store and Atoms

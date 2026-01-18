@@ -9,6 +9,7 @@ import {
   List,
   ListOrdered,
   MessageSquarePlus,
+  Mic,
   Text,
   TextQuote,
   Twitter,
@@ -112,6 +113,15 @@ export const suggestionItems = createSuggestionItems([
     icon: <FileCode2 size={18} />,
     command: ({ editor, range }) => {
       editor.chain().focus().deleteRange(range).setMultiFileEditor().run();
+    },
+  },
+  {
+    title: "Voice Memo",
+    description: "Record audio with transcription.",
+    searchTerms: ["voice", "audio", "record", "transcription", "whisper", "speech", "memo", "dictate", "microphone"],
+    icon: <Mic size={18} />,
+    command: ({ editor, range }) => {
+      editor.chain().focus().deleteRange(range).setTranscriptionCapture().run();
     },
   },
   {

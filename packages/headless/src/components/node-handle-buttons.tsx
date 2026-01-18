@@ -224,19 +224,38 @@ export function DragButton({
   // Combine default items with additional items, or use custom menuItems
   const items = menuItems ?? [...defaultMenuItems, ...(additionalItems ?? [])];
 
-  const handleClick = useCallback(() => {
+  const handleClick = useCallback((e: React.MouseEvent) => {
+    console.log("[DragButton] handleClick called", {
+      isMenuOpen,
+      nodeType: context?.node?.type?.name,
+      nodePos: context?.nodePos,
+    });
+    e.stopPropagation(); // Prevent click from bubbling
     if (isMenuOpen) {
       closeMenu();
     } else {
       openMenu();
     }
-  }, [isMenuOpen, closeMenu, openMenu]);
+  }, [isMenuOpen, closeMenu, openMenu, context]);
 
   const handleDragStart = useCallback(
     (e: React.DragEvent) => {
-      if (!context?.editor || context.nodePos === null || !context.node) return;
+      console.log("[DragButton] handleDragStart called", {
+        hasEditor: !!context?.editor,
+        nodePos: context?.nodePos,
+        hasNode: !!context?.node,
+        nodeType: context?.node?.type?.name,
+      });
+
+      if (!context?.editor || context.nodePos === null || !context.node) {
+        console.log("[DragButton] Early return - missing context");
+        e.preventDefault();
+        return;
+      }
 
       const { editor, nodePos, node } = context;
+
+      console.log("[DragButton] Starting drag for node:", node.type.name, "at pos:", nodePos);
 
       // Set the node as the drag data
       e.dataTransfer.effectAllowed = "move";
@@ -248,8 +267,21 @@ export function DragButton({
 
       // Select the node for visual feedback
       editor.chain().focus().setNodeSelection(nodePos).run();
+      console.log("[DragButton] Node selection set, drag data:", {
+        effectAllowed: e.dataTransfer.effectAllowed,
+        types: e.dataTransfer.types,
+      });
     },
     [context]
+  );
+
+  const handleDragEnd = useCallback(
+    (e: React.DragEvent) => {
+      console.log("[DragButton] handleDragEnd called", {
+        dropEffect: e.dataTransfer.dropEffect,
+      });
+    },
+    []
   );
 
   return (
@@ -258,9 +290,13 @@ export function DragButton({
         ref={refs.setReference}
         type="button"
         onClick={handleClick}
-        onMouseDown={(e) => e.preventDefault()}
+        onMouseDown={(e) => {
+          console.log("[DragButton] mouseDown - NOT preventing default (to allow drag)");
+          e.stopPropagation(); // Prevent selection changes, but allow drag
+        }}
         draggable
         onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
         className={className ?? "flex items-center justify-center w-6 h-6 rounded border-none bg-transparent cursor-grab"}
         aria-label="Drag handle"
         aria-expanded={isMenuOpen}

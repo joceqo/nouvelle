@@ -14,6 +14,7 @@ import {
   handleCommandNavigation,
   handleImageDrop,
   handleImagePaste,
+  handleBlockDrop,
   NodeHandle,
   createNodeConfig,
   AddButton,
@@ -92,7 +93,11 @@ const TailwindAdvancedEditor = () => {
               keydown: (_view, event) => handleCommandNavigation(event),
             },
             handlePaste: (view, event) => handleImagePaste(view, event, uploadFn),
-            handleDrop: (view, event, _slice, moved) => handleImageDrop(view, event, moved, uploadFn),
+            handleDrop: (view, event, slice, moved) => {
+              // Try block drop first (for NodeHandle drag), then image drop
+              if (handleBlockDrop(view, event, slice, moved)) return true;
+              return handleImageDrop(view, event, moved, uploadFn);
+            },
             attributes: {
               class:
                 "prose prose-lg dark:prose-invert prose-headings:font-title font-default focus:outline-none max-w-full",

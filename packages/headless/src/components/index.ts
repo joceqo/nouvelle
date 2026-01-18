@@ -25,3 +25,4 @@ export {
   type DragButtonProps,
   type AddButtonProps,
 } from "./node-handle-buttons";
+export { handleBlockDrop } from "./block-drag-handler";

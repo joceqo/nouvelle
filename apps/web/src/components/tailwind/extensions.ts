@@ -8,6 +8,7 @@ import {
   HorizontalRule,
   MarkdownExtension,
   Mathematics,
+  MultiFileEditor,
   Placeholder,
   StarterKit,
   TaskItem,
@@ -139,6 +140,14 @@ const markdownExtension = MarkdownExtension.configure({
   transformCopiedText: false,
 });
 
+const multiFileEditor = MultiFileEditor.configure({
+  defaultTemplate: "react",
+  showFileExplorer: true,
+  showTabs: true,
+  showTemplateSelector: true,
+  showRunButton: true,
+});
+
 export const defaultExtensions = [
   starterKit,
   placeholder,
@@ -158,4 +167,5 @@ export const defaultExtensions = [
   TextStyle,
   Color,
   CustomKeymap,
+  multiFileEditor,
 ];

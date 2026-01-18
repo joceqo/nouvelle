@@ -146,8 +146,19 @@ function getNodeTagName(element: Element): NodeTagName | null {
   return null;
 }
 
+// Check if a point is within an element's bounding rect (with optional padding)
+function isPointInElement(x: number, y: number, element: Element, padding = 0): boolean {
+  const rect = element.getBoundingClientRect();
+  return (
+    x >= rect.left - padding &&
+    x <= rect.right + padding &&
+    y >= rect.top - padding &&
+    y <= rect.bottom + padding
+  );
+}
+
 // Find a block node at the given coordinates
-function getNodeAtCoords(x: number, y: number, editorElement: Element): Element | null {
+function getNodeAtCoords(x: number, y: number, editorElement: Element, debug = false): Element | null {
   const selectors = [
     "li",
     "p",
@@ -167,30 +178,87 @@ function getNodeAtCoords(x: number, y: number, editorElement: Element): Element 
 
   const elements = document.elementsFromPoint(x, y);
 
-  // Check for NodeViewWrapper/react-renderer first (custom nodes)
+  if (debug) {
+    console.log("[NodeHandle] ===== getNodeAtCoords debug =====");
+    console.log("[NodeHandle] Coords:", x, y);
+    console.log("[NodeHandle] Editor element:", editorElement.tagName, editorElement.className);
+    console.log("[NodeHandle] Selectors:", selectors);
+    console.log("[NodeHandle] elementsFromPoint count:", elements.length);
+    elements.forEach((e, i) => {
+      const matchesSelector = e.matches(selectors);
+      const inEditor = e.closest(".ProseMirror") === editorElement;
+      console.log(`[NodeHandle] [${i}] ${e.tagName}.${e.className} | matches: ${matchesSelector} | inEditor: ${inEditor}`);
+    });
+  }
+
+  // Find the topmost element that is a direct child of the editor (top-level block)
+  // This ensures we select the block the cursor is actually over, not a parent wrapper
   for (const e of elements) {
-    if (e.hasAttribute("data-node-view-wrapper")) {
-      if (e.closest(".ProseMirror") === editorElement) return e;
+    // Skip if not within the editor
+    if (e.closest(".ProseMirror") !== editorElement) {
+      if (debug) console.log("[NodeHandle] Skipping (not in editor):", e.tagName);
+      continue;
     }
-    const wrapper = e.closest("[data-node-view-wrapper]");
-    if (wrapper && wrapper.closest(".ProseMirror") === editorElement) {
-      return wrapper;
+
+    // Check for react-renderer (custom nodes) - but verify mouse is within its bounds
+    const reactRenderer = e.closest(".react-renderer");
+    if (reactRenderer && reactRenderer.closest(".ProseMirror") === editorElement) {
+      // Only return if the mouse is actually within this node's visual bounds
+      // This prevents large nodes from "capturing" detection for areas they don't visually occupy
+      if (isPointInElement(x, y, reactRenderer)) {
+        const wrapper = reactRenderer.querySelector("[data-node-view-wrapper]");
+        if (debug) console.log("[NodeHandle] Found react-renderer:", reactRenderer.className);
+        return wrapper || reactRenderer;
+      } else if (debug) {
+        console.log("[NodeHandle] react-renderer found but point not in bounds");
+      }
+    }
+
+    // Check for NodeViewWrapper directly
+    if (e.hasAttribute("data-node-view-wrapper")) {
+      const parent = e.closest(".react-renderer") || e;
+      if (isPointInElement(x, y, parent)) {
+        if (debug) console.log("[NodeHandle] Found NodeViewWrapper:", e.className);
+        return e;
+      } else if (debug) {
+        console.log("[NodeHandle] NodeViewWrapper found but point not in bounds");
+      }
     }
   }
 
-  // Then standard block nodes
+  if (debug) {
+    console.log("[NodeHandle] No react-renderer/NodeViewWrapper found, checking standard blocks...");
+  }
+
+  // Then standard block nodes - use selector matching + editor scope check
+  // Removed the strict parent check (elem.parentElement === editorElement) because
+  // block elements in ProseMirror are NOT direct children of the editor element
   const element = elements.find(
-    (elem) =>
-      (elem.parentElement === editorElement || elem.matches(selectors)) &&
-      elem.closest(".ProseMirror") === editorElement
+    (elem) => {
+      const matchesSelector = elem.matches(selectors);
+      const inEditor = elem.closest(".ProseMirror") === editorElement;
+      if (debug) {
+        console.log(`[NodeHandle] Checking: ${elem.tagName} | matches: ${matchesSelector} | inEditor: ${inEditor}`);
+      }
+      return matchesSelector && inEditor;
+    }
   );
+
+  if (debug) {
+    console.log("[NodeHandle] Standard element result:", element?.tagName, element?.className);
+  }
 
   // If inside list item, return the li
   if (element) {
     const listItem = element.closest("li");
     if (listItem && listItem.closest(".ProseMirror") === editorElement) {
+      if (debug) console.log("[NodeHandle] Returning list item");
       return listItem;
     }
+  }
+
+  if (debug && element) {
+    console.log("[NodeHandle] Returning element:", element.tagName);
   }
 
   return element || null;
@@ -276,21 +344,50 @@ export function NodeHandle({
 
   // Get ProseMirror node position from DOM element
   const getNodePosFromElement = useCallback(
-    (element: Element): { pos: number; node: Node } | null => {
-      if (!editor?.view) return null;
+    (element: Element, debug = false): { pos: number; node: Node } | null => {
+      if (!editor?.view) {
+        if (debug) console.log("[NodeHandle] getNodePosFromElement: no editor view");
+        return null;
+      }
 
       const view = editor.view;
 
       try {
-        const pos = view.posAtDOM(element, 0);
+        // For React NodeViews, we need to use the .react-renderer parent
+        // which is the actual ProseMirror node view container
+        let targetElement = element;
+        if (element.hasAttribute("data-node-view-wrapper")) {
+          const reactRenderer = element.closest(".react-renderer");
+          if (reactRenderer) {
+            targetElement = reactRenderer;
+            if (debug) console.log("[NodeHandle] Using react-renderer parent for pos");
+          }
+        }
+
+        const pos = view.posAtDOM(targetElement, 0);
+        if (debug) console.log("[NodeHandle] posAtDOM result:", pos, "for", targetElement.tagName, targetElement.className);
         if (pos === undefined || pos === null) return null;
 
         const $pos = view.state.doc.resolve(pos);
+
+        // For atom nodes (like multiFileEditor), posAtDOM returns the position
+        // at the node itself, so $pos.node() might return the parent
+        // We need to check if we're at an atom node boundary
+        const nodeAfter = $pos.nodeAfter;
+        if (nodeAfter) {
+          if (debug) console.log("[NodeHandle] Found nodeAfter:", nodeAfter.type.name, "at pos:", $pos.pos);
+          // We're at the position just before a node
+          return { pos: $pos.pos, node: nodeAfter };
+        }
+
+        // Fallback to the original behavior
         const resolvedNode = $pos.node();
         if (resolvedNode) {
+          if (debug) console.log("[NodeHandle] Fallback resolvedNode:", resolvedNode.type.name, "at pos:", $pos.before($pos.depth));
           return { pos: $pos.before($pos.depth), node: resolvedNode };
         }
-      } catch {
+      } catch (err) {
+        if (debug) console.log("[NodeHandle] getNodePosFromElement error:", err);
         // Position resolution can fail for certain elements
         return null;
       }
@@ -305,11 +402,16 @@ export function NodeHandle({
     if (!editor?.view) return;
 
     const editorElement = editor.view.dom;
+    // Debug mode - set to true to enable logging (throttled)
+    const DEBUG = true;
+    let lastDebugTime = 0;
+    const DEBUG_THROTTLE = 100; // Log every 100ms max for debugging
 
     const handleMouseMove = (e: MouseEvent) => {
       if (isLockedRef.current) return;
 
       const editorRect = editorElement.getBoundingClientRect();
+      const shouldDebug = DEBUG && Date.now() - lastDebugTime > DEBUG_THROTTLE;
 
       // Check if mouse is in editor OR up to 100px to the left (handle area)
       const isInEditorArea =
@@ -338,10 +440,18 @@ export function NodeHandle({
 
       if (isOverEditor) {
         // Offset +20px right to find actual content, not the margin
-        const foundElement = getNodeAtCoords(e.clientX + 20, e.clientY, editorElement);
+        const foundElement = getNodeAtCoords(e.clientX + 20, e.clientY, editorElement, shouldDebug);
+
+        if (shouldDebug) {
+          lastDebugTime = Date.now();
+          console.log("[NodeHandle] Mouse at:", e.clientX, e.clientY, "foundElement:", foundElement?.tagName, foundElement?.className);
+        }
 
         if (foundElement) {
-          const nodeInfo = getNodePosFromElement(foundElement);
+          const nodeInfo = getNodePosFromElement(foundElement, shouldDebug);
+          if (shouldDebug) {
+            console.log("[NodeHandle] nodeInfo:", nodeInfo ? { pos: nodeInfo.pos, type: nodeInfo.node.type.name } : null);
+          }
           if (nodeInfo) {
             setNodeElement(foundElement);
             setNodePos(nodeInfo.pos);

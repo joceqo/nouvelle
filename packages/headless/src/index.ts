@@ -26,6 +26,7 @@ export {
   type MenuItem,
   type DragButtonProps,
   type AddButtonProps,
+  handleBlockDrop,
 } from "./components";
 
 // Extensions
@@ -59,6 +60,17 @@ export {
   createSuggestionItems,
   handleCommandNavigation,
   type SuggestionItem,
+  // Multi-file editor
+  MultiFileEditor,
+  type ProjectFile,
+  type ProjectFiles,
+  type TemplateType,
+  type ExecutionStatus,
+  type ExecutionState,
+  type ExecutionResult,
+  type EditorComponentProps,
+  type MultiFileEditorOptions,
+  type MultiFileEditorAttrs,
 } from "./extensions";
 
 // Plugins

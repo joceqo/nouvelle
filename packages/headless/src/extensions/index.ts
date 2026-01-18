@@ -61,6 +61,7 @@ const Horizontal = HorizontalRule.extend({
 
 export * from "./ai-highlight";
 export * from "./slash-command";
+export * from "./multi-file-editor";
 export {
   CodeBlockLowlight,
   Horizontal as HorizontalRule,

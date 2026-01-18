@@ -253,14 +253,14 @@ export function TranscriptionCaptureComponent({
 
   return (
     <NodeViewWrapper className="transcription-capture-wrapper my-4" data-drag-handle="">
-      <div className="transcription-capture-content rounded-xl border border-neutral-200/80 bg-gradient-to-b from-white to-neutral-50/80 shadow-sm dark:border-neutral-700/60 dark:from-neutral-800 dark:to-neutral-900/80">
+      <div className="transcription-capture-content rounded-xl border border-[hsl(var(--ouro-border))] bg-[hsl(var(--ouro-background))] shadow-sm">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-neutral-100 px-4 py-3 dark:border-neutral-700/50">
+        <div className="flex items-center justify-between border-b border-[hsl(var(--ouro-border-subtle))] px-4 py-3">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-pink-500 text-white shadow-sm">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[hsl(var(--ouro-recording))] text-[hsl(var(--ouro-recording-foreground))] shadow-sm">
               <MicIcon className="h-3.5 w-3.5" />
             </div>
-            <span className="text-sm font-medium text-neutral-700 dark:text-neutral-200">
+            <span className="text-sm font-medium text-[hsl(var(--ouro-foreground))]">
               Voice Memo
             </span>
           </div>
@@ -268,7 +268,7 @@ export function TranscriptionCaptureComponent({
             <button
               type="button"
               onClick={handleDelete}
-              className="rounded-lg p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-600 dark:hover:bg-neutral-700 dark:hover:text-neutral-300"
+              className="rounded-lg p-1.5 text-[hsl(var(--ouro-muted-foreground))] transition hover:bg-[hsl(var(--ouro-accent))] hover:text-[hsl(var(--ouro-accent-foreground))]"
             >
               <TrashIcon className="h-4 w-4" />
             </button>
@@ -278,11 +278,11 @@ export function TranscriptionCaptureComponent({
         <div className="p-4">
           {/* Not Supported Warning */}
           {!isSupported && (
-            <div className="flex items-start gap-3 rounded-lg bg-amber-50 p-3 dark:bg-amber-900/20">
-              <div className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-800/50">
+            <div className="flex items-start gap-3 rounded-lg bg-[hsl(var(--ouro-warning-muted))] p-3">
+              <div className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[hsl(var(--ouro-warning)/0.2)]">
                 <span className="text-xs">!</span>
               </div>
-              <div className="text-sm text-amber-800 dark:text-amber-200">
+              <div className="text-sm text-[hsl(var(--ouro-warning))]">
                 <span className="font-medium">Browser not supported.</span>{" "}
                 {!whisper.isSupported
                   ? "Microphone access not available. Try Chrome, Edge, or Safari."
@@ -293,17 +293,17 @@ export function TranscriptionCaptureComponent({
 
           {/* Model Preload Banner */}
           {isSupported && recordingState === "idle" && (
-            <div className="mb-4 overflow-hidden rounded-lg bg-blue-50/80 dark:bg-blue-900/20">
+            <div className="mb-4 overflow-hidden rounded-lg bg-[hsl(var(--ouro-info-muted))]">
               <div className="flex items-center justify-between px-3 py-2.5">
-                <div className="flex items-center gap-2 text-sm text-blue-700 dark:text-blue-300">
+                <div className="flex items-center gap-2 text-sm text-[hsl(var(--ouro-info))]">
                   {customTranscribe ? (
                     <>
-                      <CheckIcon className="h-4 w-4 text-green-600" />
+                      <CheckIcon className="h-4 w-4 text-[hsl(var(--ouro-success))]" />
                       <span>Custom transcription</span>
                     </>
                   ) : whisper.isModelLoaded || preloadState.progress === 100 ? (
                     <>
-                      <CheckIcon className="h-4 w-4 text-green-600" />
+                      <CheckIcon className="h-4 w-4 text-[hsl(var(--ouro-success))]" />
                       <span>Whisper {whisperModel} ready</span>
                     </>
                   ) : preloadState.isLoading || whisper.isModelLoading ? (
@@ -328,29 +328,29 @@ export function TranscriptionCaptureComponent({
                     <button
                       type="button"
                       onClick={() => whisper.loadModel()}
-                      className="rounded-md bg-blue-500 px-3 py-1 text-xs font-medium text-white shadow-sm transition hover:bg-blue-600"
+                      className="rounded-md bg-[hsl(var(--ouro-info))] px-3 py-1 text-xs font-medium text-[hsl(var(--ouro-info-foreground))] shadow-sm transition hover:opacity-90"
                     >
                       Preload
                     </button>
                   )}
                 {(preloadState.isLoading || whisper.isModelLoading) && (
-                  <span className="text-xs font-medium tabular-nums text-blue-600 dark:text-blue-400">
+                  <span className="text-xs font-medium tabular-nums text-[hsl(var(--ouro-info))]">
                     {preloadState.progress || whisper.modelLoadProgress}%
                   </span>
                 )}
                 {(customTranscribe || whisper.isModelLoaded || preloadState.progress === 100) &&
                   !preloadState.isLoading &&
                   !whisper.isModelLoading && (
-                    <span className="text-xs font-medium text-green-600 dark:text-green-400">
+                    <span className="text-xs font-medium text-[hsl(var(--ouro-success))]">
                       Ready
                     </span>
                   )}
               </div>
               {/* Progress bar */}
               {(preloadState.isLoading || whisper.isModelLoading) && (
-                <div className="h-1 w-full bg-blue-100 dark:bg-blue-800/50">
+                <div className="h-1 w-full bg-[hsl(var(--ouro-info)/0.2)]">
                   <div
-                    className="h-full bg-blue-500 transition-all duration-300"
+                    className="h-full bg-[hsl(var(--ouro-info))] transition-all duration-300"
                     style={{ width: `${preloadState.progress || whisper.modelLoadProgress}%` }}
                   />
                 </div>
@@ -365,36 +365,36 @@ export function TranscriptionCaptureComponent({
                 type="button"
                 onClick={handleStartRecording}
                 disabled={whisper.isModelLoading}
-                className="group relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-pink-500 text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl disabled:opacity-50 disabled:hover:scale-100"
+                className="group relative flex h-16 w-16 items-center justify-center rounded-full bg-[hsl(var(--ouro-recording))] text-[hsl(var(--ouro-recording-foreground))] shadow-lg transition-all hover:scale-105 hover:shadow-xl disabled:opacity-50 disabled:hover:scale-100"
               >
                 <MicIcon className="h-7 w-7" />
                 <span className="absolute inset-0 rounded-full bg-white/20 opacity-0 transition group-hover:opacity-100" />
               </button>
               <div className="text-center">
-                <div className="text-sm font-medium text-neutral-700 dark:text-neutral-200">
+                <div className="text-sm font-medium text-[hsl(var(--ouro-foreground))]">
                   {whisper.isModelLoading ? "Loading model..." : "Tap to record"}
                 </div>
                 {!customTranscribe && !whisper.isModelLoaded && !whisper.isModelLoading && (
-                  <div className="mt-1 text-xs text-neutral-500">
+                  <div className="mt-1 text-xs text-[hsl(var(--ouro-muted-foreground))]">
                     Model will download on first use
                   </div>
                 )}
               </div>
               {whisper.isModelLoading && (
                 <div className="flex w-full max-w-xs flex-col items-center gap-2">
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[hsl(var(--ouro-muted))]">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all"
+                      className="h-full rounded-full bg-[hsl(var(--ouro-info))] transition-all"
                       style={{ width: `${whisper.modelLoadProgress}%` }}
                     />
                   </div>
-                  <div className="text-xs text-neutral-500">
+                  <div className="text-xs text-[hsl(var(--ouro-muted-foreground))]">
                     Downloading... {whisper.modelLoadProgress}%
                   </div>
                 </div>
               )}
               {whisper.error && (
-                <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600 dark:bg-red-900/20 dark:text-red-400">
+                <div className="rounded-lg bg-[hsl(var(--ouro-destructive)/0.1)] px-3 py-2 text-sm text-[hsl(var(--ouro-destructive))]">
                   {whisper.error}
                 </div>
               )}
@@ -422,9 +422,9 @@ export function TranscriptionCaptureComponent({
           {recordingState === "processing" && (
             <div className="flex items-center justify-center gap-3 py-4">
               <div className="relative h-5 w-5">
-                <div className="absolute inset-0 animate-spin rounded-full border-2 border-neutral-200 border-t-blue-500 dark:border-neutral-700" />
+                <div className="absolute inset-0 animate-spin rounded-full border-2 border-[hsl(var(--ouro-border))] border-t-[hsl(var(--ouro-info))]" />
               </div>
-              <div className="text-sm text-neutral-500">Transcribing...</div>
+              <div className="text-sm text-[hsl(var(--ouro-muted-foreground))]">Transcribing...</div>
             </div>
           )}
 
@@ -435,12 +435,12 @@ export function TranscriptionCaptureComponent({
               {(screenCapture || webcamCapture) && (
                 <div className="grid grid-cols-2 gap-3">
                   {screenCapture && (
-                    <div className="overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-700">
+                    <div className="overflow-hidden rounded-lg border border-[hsl(var(--ouro-border))]">
                       <img src={screenCapture} alt="Screen capture" className="w-full" />
                     </div>
                   )}
                   {webcamCapture && (
-                    <div className="overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-700">
+                    <div className="overflow-hidden rounded-lg border border-[hsl(var(--ouro-border))]">
                       <img src={webcamCapture} alt="Webcam capture" className="w-full" />
                     </div>
                   )}
@@ -449,7 +449,7 @@ export function TranscriptionCaptureComponent({
 
               {/* Capture timestamp */}
               {capturedAt && (
-                <div className="text-xs text-neutral-400">
+                <div className="text-xs text-[hsl(var(--ouro-muted-foreground))]">
                   {new Date(capturedAt).toLocaleString()}
                 </div>
               )}
@@ -457,12 +457,12 @@ export function TranscriptionCaptureComponent({
               {/* Language selector and actions */}
               <div className="flex items-center justify-between gap-2 mt-2">
                 <div className="flex items-center gap-2">
-                  <label className="text-xs text-neutral-500">Language:</label>
+                  <label className="text-xs text-[hsl(var(--ouro-muted-foreground))]">Language:</label>
                   <select
                     value={selectedLanguage}
                     onChange={(e) => handleLanguageChange(e.target.value)}
                     disabled={isRetrying}
-                    className="rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50 dark:border-neutral-600 dark:bg-neutral-700 dark:text-neutral-200"
+                    className="rounded-md border border-[hsl(var(--ouro-border))] bg-[hsl(var(--ouro-background))] px-2 py-1 text-xs text-[hsl(var(--ouro-foreground))] shadow-sm focus:border-[hsl(var(--ouro-info))] focus:outline-none focus:ring-1 focus:ring-[hsl(var(--ouro-info))] disabled:opacity-50"
                   >
                     {SUPPORTED_LANGUAGES.map((lang) => (
                       <option key={lang.code} value={lang.code}>
@@ -471,7 +471,7 @@ export function TranscriptionCaptureComponent({
                     ))}
                   </select>
                   {isRetrying && (
-                    <span className="flex items-center gap-1 text-xs text-blue-500">
+                    <span className="flex items-center gap-1 text-xs text-[hsl(var(--ouro-info))]">
                       <RefreshIcon className="h-3 w-3 animate-spin" />
                       Transcribing...
                     </span>
@@ -481,11 +481,11 @@ export function TranscriptionCaptureComponent({
                   <button
                     type="button"
                     onClick={handleCopyTranscript}
-                    className="flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-600 transition hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-600"
+                    className="flex items-center gap-1.5 rounded-md border border-[hsl(var(--ouro-border))] bg-[hsl(var(--ouro-background))] px-2 py-1 text-xs text-[hsl(var(--ouro-foreground))] transition hover:bg-[hsl(var(--ouro-accent))]"
                   >
                     {copySuccess ? (
                       <>
-                        <CheckIcon className="h-3.5 w-3.5 text-green-500" />
+                        <CheckIcon className="h-3.5 w-3.5 text-[hsl(var(--ouro-success))]" />
                         Copied!
                       </>
                     ) : (
@@ -500,8 +500,8 @@ export function TranscriptionCaptureComponent({
 
               {/* Transcript */}
               {segments.length > 0 && (
-                <div className="rounded-lg border border-neutral-100 bg-white p-4 dark:border-neutral-700/50 dark:bg-neutral-800/50">
-                  <div className="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+                <div className="rounded-lg border border-[hsl(var(--ouro-border-subtle))] bg-[hsl(var(--ouro-background))] p-4">
+                  <div className="space-y-2 text-sm leading-relaxed text-[hsl(var(--ouro-foreground))]">
                     {segments.map((segment, i) => (
                       <p key={i}>{segment.text}</p>
                     ))}
@@ -511,14 +511,14 @@ export function TranscriptionCaptureComponent({
 
               {/* No transcript */}
               {segments.length === 0 && (
-                <div className="rounded-lg border border-neutral-100 bg-neutral-50 p-4 dark:border-neutral-700/50 dark:bg-neutral-800/50">
+                <div className="rounded-lg border border-[hsl(var(--ouro-border-subtle))] bg-[hsl(var(--ouro-muted))] p-4">
                   <div className="flex flex-col items-center gap-3">
-                    <div className="text-sm text-neutral-500">No transcript available</div>
+                    <div className="text-sm text-[hsl(var(--ouro-muted-foreground))]">No transcript available</div>
                     <button
                       type="button"
                       onClick={() => handleRetryTranscription()}
                       disabled={isRetrying || !audioData}
-                      className="flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
+                      className="flex items-center gap-2 rounded-lg bg-[hsl(var(--ouro-primary))] px-4 py-2 text-sm font-medium text-[hsl(var(--ouro-primary-foreground))] transition hover:opacity-90 disabled:opacity-50"
                     >
                       <RefreshIcon className={`h-4 w-4 ${isRetrying ? "animate-spin" : ""}`} />
                       {isRetrying ? "Retrying..." : "Retry"}
@@ -734,17 +734,17 @@ function ScrollingWaveform({
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-800"
+      className="relative overflow-hidden rounded-xl bg-[hsl(var(--ouro-muted))]"
       style={{ width, height, minWidth: width, minHeight: height }}
     >
       <canvas ref={canvasRef} style={{ width, height }} />
       <div
         className="pointer-events-none absolute left-0 top-0 h-full w-6"
-        style={{ background: "linear-gradient(to right, rgb(245 245 245), transparent)" }}
+        style={{ background: "linear-gradient(to right, hsl(var(--ouro-muted)), transparent)" }}
       />
       <div
         className="pointer-events-none absolute right-0 top-0 h-full w-6"
-        style={{ background: "linear-gradient(to left, rgb(245 245 245), transparent)" }}
+        style={{ background: "linear-gradient(to left, hsl(var(--ouro-muted)), transparent)" }}
       />
     </div>
   );
@@ -773,14 +773,14 @@ function RecordingStateUI({
       <div className="flex flex-col items-center gap-4 py-4">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[hsl(var(--ouro-recording)/0.7)] opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[hsl(var(--ouro-recording))]" />
           </span>
-          <span className="text-sm font-medium text-red-500">Recording</span>
+          <span className="text-sm font-medium text-[hsl(var(--ouro-recording))]">Recording</span>
         </div>
         <ScrollingWaveform
           amplitude={amplitude}
-          color="#ef4444"
+          color="hsl(var(--ouro-recording))"
           height={48}
           width={300}
           barWidth={3}
@@ -790,7 +790,7 @@ function RecordingStateUI({
       </div>
 
       {whisper.partialTranscript && (
-        <div className="rounded-lg border border-neutral-100 bg-white p-3 text-sm italic text-neutral-500 dark:border-neutral-700/50 dark:bg-neutral-800/50">
+        <div className="rounded-lg border border-[hsl(var(--ouro-border-subtle))] bg-[hsl(var(--ouro-background))] p-3 text-sm italic text-[hsl(var(--ouro-muted-foreground))]">
           {whisper.partialTranscript}
         </div>
       )}
@@ -800,7 +800,7 @@ function RecordingStateUI({
           type="button"
           onClick={handleCapture}
           disabled={isCapturing}
-          className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 shadow-sm transition hover:bg-neutral-50 disabled:opacity-50 dark:border-neutral-600 dark:bg-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-600"
+          className="flex items-center gap-2 rounded-lg border border-[hsl(var(--ouro-border))] bg-[hsl(var(--ouro-background))] px-4 py-2 text-sm font-medium text-[hsl(var(--ouro-foreground))] shadow-sm transition hover:bg-[hsl(var(--ouro-accent))] disabled:opacity-50"
         >
           <CameraIcon className="h-4 w-4" />
           {isCapturing ? "Capturing..." : "Capture"}
@@ -808,7 +808,7 @@ function RecordingStateUI({
         <button
           type="button"
           onClick={handleStopRecording}
-          className="flex items-center gap-2 rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
+          className="flex items-center gap-2 rounded-lg bg-[hsl(var(--ouro-primary))] px-4 py-2 text-sm font-medium text-[hsl(var(--ouro-primary-foreground))] shadow-sm transition hover:opacity-90"
         >
           <StopIcon className="h-4 w-4" />
           Stop
@@ -818,12 +818,12 @@ function RecordingStateUI({
       {(screenCapture || webcamCapture) && (
         <div className="mt-1 grid grid-cols-2 gap-2">
           {screenCapture && (
-            <div className="overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-700">
+            <div className="overflow-hidden rounded-lg border border-[hsl(var(--ouro-border))]">
               <img src={screenCapture} alt="Screen capture" className="h-20 w-full object-cover" />
             </div>
           )}
           {webcamCapture && (
-            <div className="overflow-hidden rounded-lg border border-neutral-200 dark:border-neutral-700">
+            <div className="overflow-hidden rounded-lg border border-[hsl(var(--ouro-border))]">
               <img src={webcamCapture} alt="Webcam capture" className="h-20 w-full object-cover" />
             </div>
           )}
@@ -1042,13 +1042,13 @@ function AudioPlayer({
   const progress = duration > 0 ? currentTime / duration : 0;
 
   return (
-    <div className="rounded-lg border border-neutral-100 bg-neutral-50 p-3 dark:border-neutral-700/50 dark:bg-neutral-800/50">
+    <div className="rounded-lg border border-[hsl(var(--ouro-border-subtle))] bg-[hsl(var(--ouro-muted))] p-3">
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={togglePlay}
           disabled={!audioData}
-          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white shadow-sm transition hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
+          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-[hsl(var(--ouro-primary))] text-[hsl(var(--ouro-primary-foreground))] shadow-sm transition hover:opacity-90 disabled:opacity-50"
         >
           {isPlaying ? (
             <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -1065,7 +1065,7 @@ function AudioPlayer({
         <div
           ref={waveformRef}
           onClick={handleWaveformClick}
-          className="relative flex h-10 flex-1 cursor-pointer items-end gap-[1px] overflow-hidden rounded-md bg-neutral-200/50 px-1 dark:bg-neutral-700/50"
+          className="relative flex h-10 flex-1 cursor-pointer items-end gap-[1px] overflow-hidden rounded-md bg-[hsl(var(--ouro-border))] px-1"
         >
           {waveformData.length > 0 ? (
             waveformData.map((amp, i) => {
@@ -1075,7 +1075,7 @@ function AudioPlayer({
                 <div
                   key={i}
                   className={`min-w-[2px] flex-1 rounded-full transition-colors ${
-                    isPlayed ? "bg-neutral-900 dark:bg-white" : "bg-neutral-400 dark:bg-neutral-500"
+                    isPlayed ? "bg-[hsl(var(--ouro-primary))]" : "bg-[hsl(var(--ouro-muted-foreground)/0.5)]"
                   }`}
                   style={{ height: `${barHeight}px` }}
                 />
@@ -1083,9 +1083,9 @@ function AudioPlayer({
             })
           ) : (
             <div className="absolute inset-0 flex items-center px-1">
-              <div className="h-1 flex-1 rounded bg-neutral-300 dark:bg-neutral-600">
+              <div className="h-1 flex-1 rounded bg-[hsl(var(--ouro-muted-foreground)/0.3)]">
                 <div
-                  className="h-full rounded bg-neutral-900 transition-all dark:bg-white"
+                  className="h-full rounded bg-[hsl(var(--ouro-primary))] transition-all"
                   style={{ width: `${progress * 100}%` }}
                 />
               </div>
@@ -1093,7 +1093,7 @@ function AudioPlayer({
           )}
         </div>
 
-        <div className="flex-shrink-0 text-xs font-medium tabular-nums text-neutral-500">
+        <div className="flex-shrink-0 text-xs font-medium tabular-nums text-[hsl(var(--ouro-muted-foreground))]">
           {formatTime(currentTime)} / {formatTime(duration)}
         </div>
       </div>

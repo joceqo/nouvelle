@@ -127,3 +127,6 @@ export {
 
 // Store and Atoms
 export { queryAtom, rangeAtom } from "./utils/atoms";
+
+// Re-export lowlight for code block configuration
+export { createLowlight, common, all } from "lowlight";

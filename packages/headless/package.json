@@ -1,8 +1,11 @@
 {
-  "name": "novel",
-  "version": "1.0.0",
+  "name": "@joceqo/ouroboros",
+  "version": "0.1.0",
   "description": "Notion-style WYSIWYG editor with AI-powered autocompletions",
   "license": "Apache-2.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
@@ -10,6 +13,14 @@
   "files": [
     "dist"
   ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles.css": "./dist/tokens.css"
+  },
   "scripts": {
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
@@ -47,6 +58,7 @@
     "@webcontainer/api": "^1.3.1",
     "codemirror": "^6.0.1",
     "highlight.js": "^11.10.0",
+    "lowlight": "^3.2.0",
     "@radix-ui/react-slot": "^1.1.1",
     "@tiptap/core": "^3.0.0",
     "@tiptap/extension-bubble-menu": "^3.0.0",
@@ -86,18 +98,16 @@
     "@types/katex": "^0.16.7",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "tsconfig": "workspace:*",
-    "tsup": "^8.3.5",
+        "tsup": "^8.3.5",
     "typescript": "^5.7.3"
   },
-  "author": "Steven Tey <stevensteel97@gmail.com>",
-  "homepage": "https://novel.sh",
+  "author": "joceqo",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/steven-tey/novel.git"
+    "url": "git+https://github.com/joceqo/ouroboros.git"
   },
   "bugs": {
-    "url": "https://github.com/steven-tey/novel/issues"
+    "url": "https://github.com/joceqo/ouroboros/issues"
   },
   "keywords": [
     "ai",

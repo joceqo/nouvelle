@@ -1,0 +1,209 @@
+/**
+ * Ouroboros Design Tokens
+ *
+ * Semantic color system - consumers can override these CSS variables
+ * to customize the look of all components.
+ *
+ * Usage: import "@joceqo/ouroboros/styles.css"
+ */
+
+:root {
+  /* Base colors */
+  --ouro-background: 0 0% 100%;
+  --ouro-foreground: 0 0% 9%;
+
+  /* Muted - subtle backgrounds and text */
+  --ouro-muted: 0 0% 96%;
+  --ouro-muted-foreground: 0 0% 45%;
+
+  /* Border */
+  --ouro-border: 0 0% 90%;
+  --ouro-border-subtle: 0 0% 94%;
+
+  /* Primary - main actions */
+  --ouro-primary: 0 0% 9%;
+  --ouro-primary-foreground: 0 0% 100%;
+
+  /* Secondary - secondary actions */
+  --ouro-secondary: 0 0% 96%;
+  --ouro-secondary-foreground: 0 0% 9%;
+
+  /* Accent - hover states, highlights */
+  --ouro-accent: 0 0% 96%;
+  --ouro-accent-foreground: 0 0% 9%;
+
+  /* Destructive - delete, danger */
+  --ouro-destructive: 0 84% 60%;
+  --ouro-destructive-foreground: 0 0% 100%;
+
+  /* Success - confirmations, complete states */
+  --ouro-success: 142 76% 36%;
+  --ouro-success-foreground: 0 0% 100%;
+  --ouro-success-muted: 142 76% 95%;
+
+  /* Warning - alerts, caution */
+  --ouro-warning: 38 92% 50%;
+  --ouro-warning-foreground: 0 0% 100%;
+  --ouro-warning-muted: 48 96% 95%;
+
+  /* Info - information, loading */
+  --ouro-info: 217 91% 60%;
+  --ouro-info-foreground: 0 0% 100%;
+  --ouro-info-muted: 214 95% 95%;
+
+  /* Recording - microphone, voice (red/pink gradient) */
+  --ouro-recording: 0 84% 60%;
+  --ouro-recording-foreground: 0 0% 100%;
+
+  /* Ring - focus states */
+  --ouro-ring: 0 0% 9%;
+
+  /* Radius */
+  --ouro-radius: 0.5rem;
+  --ouro-radius-lg: 0.75rem;
+  --ouro-radius-xl: 1rem;
+}
+
+/* Dark mode */
+.dark {
+  --ouro-background: 0 0% 9%;
+  --ouro-foreground: 0 0% 95%;
+
+  --ouro-muted: 0 0% 15%;
+  --ouro-muted-foreground: 0 0% 65%;
+
+  --ouro-border: 0 0% 20%;
+  --ouro-border-subtle: 0 0% 15%;
+
+  --ouro-primary: 0 0% 100%;
+  --ouro-primary-foreground: 0 0% 9%;
+
+  --ouro-secondary: 0 0% 15%;
+  --ouro-secondary-foreground: 0 0% 95%;
+
+  --ouro-accent: 0 0% 15%;
+  --ouro-accent-foreground: 0 0% 95%;
+
+  --ouro-destructive: 0 62% 50%;
+  --ouro-destructive-foreground: 0 0% 100%;
+
+  --ouro-success: 142 70% 45%;
+  --ouro-success-foreground: 0 0% 100%;
+  --ouro-success-muted: 142 50% 15%;
+
+  --ouro-warning: 38 92% 50%;
+  --ouro-warning-foreground: 0 0% 100%;
+  --ouro-warning-muted: 38 50% 15%;
+
+  --ouro-info: 217 91% 60%;
+  --ouro-info-foreground: 0 0% 100%;
+  --ouro-info-muted: 217 50% 15%;
+
+  --ouro-recording: 0 84% 60%;
+  --ouro-recording-foreground: 0 0% 100%;
+
+  --ouro-ring: 0 0% 83%;
+}
+
+/**
+ * Component base styles using tokens
+ * These provide sensible defaults that work with the token system
+ */
+
+.ouro-card {
+  background: hsl(var(--ouro-background));
+  border: 1px solid hsl(var(--ouro-border));
+  border-radius: var(--ouro-radius-xl);
+}
+
+.ouro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ouro-radius-lg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 150ms;
+}
+
+.ouro-btn-primary {
+  background: hsl(var(--ouro-primary));
+  color: hsl(var(--ouro-primary-foreground));
+}
+
+.ouro-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.ouro-btn-secondary {
+  background: hsl(var(--ouro-secondary));
+  color: hsl(var(--ouro-secondary-foreground));
+  border: 1px solid hsl(var(--ouro-border));
+}
+
+.ouro-btn-secondary:hover {
+  background: hsl(var(--ouro-accent));
+}
+
+.ouro-btn-ghost {
+  background: transparent;
+  color: hsl(var(--ouro-muted-foreground));
+}
+
+.ouro-btn-ghost:hover {
+  background: hsl(var(--ouro-accent));
+  color: hsl(var(--ouro-accent-foreground));
+}
+
+.ouro-btn-recording {
+  background: hsl(var(--ouro-recording));
+  color: hsl(var(--ouro-recording-foreground));
+}
+
+.ouro-text {
+  color: hsl(var(--ouro-foreground));
+}
+
+.ouro-text-muted {
+  color: hsl(var(--ouro-muted-foreground));
+}
+
+.ouro-text-success {
+  color: hsl(var(--ouro-success));
+}
+
+.ouro-text-warning {
+  color: hsl(var(--ouro-warning));
+}
+
+.ouro-text-info {
+  color: hsl(var(--ouro-info));
+}
+
+.ouro-text-destructive {
+  color: hsl(var(--ouro-destructive));
+}
+
+.ouro-bg-muted {
+  background: hsl(var(--ouro-muted));
+}
+
+.ouro-bg-success-muted {
+  background: hsl(var(--ouro-success-muted));
+}
+
+.ouro-bg-warning-muted {
+  background: hsl(var(--ouro-warning-muted));
+}
+
+.ouro-bg-info-muted {
+  background: hsl(var(--ouro-info-muted));
+}
+
+.ouro-border {
+  border-color: hsl(var(--ouro-border));
+}
+
+.ouro-border-subtle {
+  border-color: hsl(var(--ouro-border-subtle));
+}

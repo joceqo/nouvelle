@@ -15,7 +15,9 @@
     "release": "turbo run release",
     "prepare": "husky",
     "typecheck": "turbo typecheck",
-    "storybook": "pnpm --filter ./apps/storybook storybook"
+    "storybook": "pnpm --filter ./apps/storybook storybook",
+    "desktop": "pnpm --filter ./apps/desktop tauri:dev",
+    "desktop:build": "pnpm --filter ./apps/desktop tauri:build"
   },
   "dependencies": {
     "@changesets/changelog-github": "^0.5.2",

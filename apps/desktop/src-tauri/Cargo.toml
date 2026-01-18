@@ -1,0 +1,48 @@
+[package]
+name = "novel-desktop"
+version = "0.1.0"
+description = "Novel Desktop - Rich text editor with Whisper transcription"
+authors = ["you"]
+license = "MIT"
+repository = ""
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "novel_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-log = "2"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Async
+tokio = { version = "1", features = ["full"] }
+
+# Logging
+log = "0.4"
+
+# Whisper transcription
+whisper-rs = { version = "0.12", features = ["metal"] }  # Use "cuda" for NVIDIA
+hound = "3.5"  # WAV decoding
+
+# Model download
+reqwest = { version = "0.12", features = ["stream"] }
+futures-util = "0.3"
+directories = "5"
+
+# Error handling
+thiserror = "1"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

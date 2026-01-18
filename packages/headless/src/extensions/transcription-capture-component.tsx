@@ -455,7 +455,7 @@ export function TranscriptionCaptureComponent({
               )}
 
               {/* Language selector and actions */}
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 mt-2">
                 <div className="flex items-center gap-2">
                   <label className="text-xs text-neutral-500">Language:</label>
                   <select

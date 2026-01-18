@@ -409,6 +409,11 @@ ul[data-type="taskList"] li[data-checked="true"] > div > p {
   box-shadow: none;
 }
 
+/* Transcription capture selected node styles */
+.ProseMirror:not(.dragging) .ProseMirror-selectednode .transcription-capture-content {
+  border-color: #5abbf7;
+}
+
 .drag-handle {
   position: fixed;
   opacity: 1;

@@ -23,6 +23,7 @@ import {
 
 import { cx } from "class-variance-authority";
 import { common, createLowlight } from "lowlight";
+import { isTauri, createTauriTranscriber, getTranscriptionBackend } from "../../lib/tauri-transcribe";
 
 //TODO I am using cx here to get tailwind autocomplete working, idk if someone else can write a regex to just capture the class key in objects
 const aiHighlight = AIHighlight;
@@ -151,6 +152,21 @@ const multiFileEditor = MultiFileEditor.configure({
 
 const transcriptionCapture = TranscriptionCapture.configure({
   whisperModel: "small",
+  // Custom transcribe function that checks Tauri at runtime
+  transcribe: async (audioBlob: Blob, language?: string) => {
+    const backend = getTranscriptionBackend();
+    console.log(`[Transcription] Backend: ${backend.type} - ${backend.model}`);
+
+    if (isTauri()) {
+      console.log("[Transcription] Using Tauri native whisper-rs");
+      const transcriber = createTauriTranscriber();
+      return transcriber(audioBlob, language);
+    }
+
+    // Return undefined to let the extension use its built-in browser Whisper
+    console.log("[Transcription] Using browser-based Whisper");
+    return undefined;
+  },
 });
 
 export const defaultExtensions = [

@@ -1,9 +1,31 @@
 {
-  "extends": "tsconfig/react.json",
-  "include": ["./src/**/*"],
-  "exclude": ["dist", "build", "node_modules"],
+  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "alwaysStrict": false,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "noEmit": true,
+    "declaration": true,
     "declarationMap": false,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "downlevelIteration": true,
+    "allowJs": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "incremental": true,
+    "tsBuildInfoFile": ".tsbuildinfo",
+    "jsx": "react-jsx",
     "outDir": "dist"
-  }
+  },
+  "include": ["./src/**/*"],
+  "exclude": ["dist", "build", "node_modules"]
 }
